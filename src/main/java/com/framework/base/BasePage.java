@@ -18,7 +18,15 @@ public class BasePage {
         int timeout = Integer.parseInt(ConfigReader.getProperty("timeout"));
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
     }
+    protected final By pageTitle = By.cssSelector("[data-test='title']");
 
+    public String getPageTitleText() {
+        return getText(pageTitle);
+    }
+
+    public boolean waitForPageTitle(String expectedTitle) {
+        return wait.until(ExpectedConditions.textToBePresentInElementLocated(pageTitle, expectedTitle));
+    }
     protected WebElement waitForVisibility(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }

@@ -19,25 +19,18 @@ public class LoginPage extends BasePage {
     public void enterUsername(String username) {
         type(usernameInput, username);
     }
-
     public void enterPassword(String password) {
         type(passwordInput, password);
     }
-
-    public void clickLogin() {
-        click(loginButton);
-    }
-
+    public void clickLogin() {click(loginButton);}
     public void login(String username, String password) {
         enterUsername(username);
         enterPassword(password);
         clickLogin();
     }
-
     public boolean isInventoryDisplayed() {
         return isDisplayed(inventoryContainer);
     }
-
     public String getErrorMessage() {
         return getText(errorMessage);
     }
