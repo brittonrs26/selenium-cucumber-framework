@@ -45,6 +45,15 @@ public class InventoryPage extends BasePage {
     public void removeOnesieToCart(){click(undoAddOnesieButton);}
     public void removeRedShirtToCart(){click(undoAddRedShirtButton);}
 
+// Works for ANY product on InventoryPage by its exact visible label
+    public void addItemToCart(String itemName) {
+        By addButton = By.xpath(
+                "//div[@data-test='inventory-item-name' and text()='" + itemName + "']" +
+                        "/ancestor::div[@data-test='inventory-item']//button[contains(@id, 'add-to-cart')]"
+        );
+        click(addButton);
+    }
+
     public void goToCart(){click(goToCartIcon);}
 
 }

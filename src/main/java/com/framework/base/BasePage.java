@@ -72,4 +72,25 @@ public class BasePage {
         }
         return currentContext.findElement(locators[locators.length - 1]);
     }
+
+    // Generic helper in BasePage.java (reusable for any price label across any page)
+    protected double getPriceValue(By locator) {
+        String text = getText(locator); // e.g., "$29.99", "Item total: $63.96", or "Tax: $5.12"
+        String numericOnly = text.replaceAll("[^0-9.]", "");
+        return Double.parseDouble(numericOnly);
+    }
+
+    //Extracts item prices
+    public double getItemPriceByName(String itemName) {
+        By priceLocator = By.xpath(
+                "//div[@data-test='inventory-item-name' and text()='" + itemName + "']" +
+                        "/ancestor::div[@data-test='inventory-item']//div[@data-test='inventory-item-price']"
+        );
+        return getPriceValue(priceLocator);
+    }
+
+    public boolean isItemDisplayed(String itemName) {
+        By itemLocator = By.xpath("//div[@data-test='inventory-item-name' and text()='" + itemName + "']");
+        return !driver.findElements(itemLocator).isEmpty();
+    }
 }
