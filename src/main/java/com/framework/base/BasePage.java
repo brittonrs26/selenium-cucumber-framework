@@ -2,6 +2,7 @@ package com.framework.base;
 
 import com.framework.utils.ConfigReader;
 import org.openqa.selenium.By;
+import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -51,5 +52,24 @@ public class BasePage {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    // Single Shadow DOM: host -> inner target
+    protected WebElement getShadowElement(By hostLocator, By targetLocator) {
+        WebElement shadowHost = wait.until(ExpectedConditions.presenceOfElementLocated(hostLocator));
+        SearchContext shadowRoot = shadowHost.getShadowRoot();
+        return shadowRoot.findElement(targetLocator);
+    }
+
+    // Nested Shadow DOMs: outerHost -> middleHost -> innerHost -> inner target
+    protected WebElement getNestedShadowElement(By... locators) {
+        SearchContext currentContext = driver;
+        for (int i = 0; i < locators.length - 1; i++) {
+            WebElement host = (i == 0)
+                    ? wait.until(ExpectedConditions.presenceOfElementLocated(locators[i]))
+                    : currentContext.findElement(locators[i]);
+            currentContext = host.getShadowRoot();
+        }
+        return currentContext.findElement(locators[locators.length - 1]);
     }
 }

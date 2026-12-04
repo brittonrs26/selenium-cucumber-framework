@@ -23,5 +23,5 @@ public CheckoutStepOnePage(WebDriver driver) {super(driver);}
     public void enterZipCode(String zipCode) {type(zipCodeField, zipCode);}
     public void clickCancelCheckout() {click(cancelCheckout);}
     public void clickContinue() {click(continueButton);}
-    
+
 }
