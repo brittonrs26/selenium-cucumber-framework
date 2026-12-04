@@ -2,17 +2,20 @@ package com.framework.stepDefinitions;
 
 import com.framework.pages.LoginPage;
 import com.framework.utils.DriverFactory;
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class LoginSteps {
-    private LoginPage loginPage;
+    private WebDriver driver = DriverFactory.getDriver();
+    private LoginPage loginPage = new LoginPage(driver);
 
-    @Given("the user is on the login page")
-    public void theUserIsOnTheLoginPage() {
-        loginPage = new LoginPage(DriverFactory.getDriver());
+    @Before(order = 1)
+    public void setUpSteps(){
+        this.driver = DriverFactory.getDriver();
     }
 
     @When("the user logs in with username {string} and password {string}")
