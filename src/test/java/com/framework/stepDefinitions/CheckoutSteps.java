@@ -14,18 +14,18 @@ import java.util.List;
 import java.util.Map;
 
 public class CheckoutSteps {
-    private WebDriver driver = DriverFactory.getDriver();
-    private BasePage basePage = new BasePage(driver);
-    private InventoryPage inventoryPage = new InventoryPage(driver);
-    private CartPage cartPage = new CartPage(driver);
-    private CheckoutStepOnePage checkoutStepOnePage = new CheckoutStepOnePage(driver);
-    private CheckoutStepTwoPage checkoutStepTwoPage = new CheckoutStepTwoPage(driver);
-    private CheckoutCompletePage checkoutCompletePage = new CheckoutCompletePage(driver);
+    private WebDriver driver;
+    private BasePage basePage;
+    private InventoryPage inventoryPage;
+    private CartPage cartPage;
+    private CheckoutStepOnePage checkoutStepOnePage;
+    private CheckoutStepTwoPage checkoutStepTwoPage;
+    private CheckoutCompletePage checkoutCompletePage;
 
     private Scenario scenario;
     private final Map<String, Double> catalogPrices = new LinkedHashMap<>();
 
-    @Before(order = 1)
+    @Before(order = 20000)
     public void setUpSteps(Scenario scenario) {
         this.scenario = scenario;
         this.driver = DriverFactory.getDriver();
@@ -35,11 +35,6 @@ public class CheckoutSteps {
         this.checkoutStepOnePage = new CheckoutStepOnePage(driver);
         this.checkoutStepTwoPage = new CheckoutStepTwoPage(driver);
         this.checkoutCompletePage = new CheckoutCompletePage(driver);
-    }
-    @Before
-    //This captures the scenario to log to the report
-    public void captureScenario(Scenario scenario) {
-        this.scenario = scenario;
     }
 
     @When("the user adds the following items to the cart:")

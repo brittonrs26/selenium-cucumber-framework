@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 public class CheckoutCompletePage extends BasePage {
 
 //Form messages
-    private final By orderCompleteMsg = By.cssSelector("[data-testid='complete-header']");
+    private final By orderCompleteMsg = By.cssSelector("[data-test='complete-header']");
 
 //Buttons
     private final By backHomeButton = By.id("back-to-products");

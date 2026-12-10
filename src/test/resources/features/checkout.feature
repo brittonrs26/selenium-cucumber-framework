@@ -1,7 +1,8 @@
 Feature: Checkout Flow
 
   Background:
-    Given the user logs in with username "standard_user" and password "secret_sauce"
+    Given the user is on the login page
+    And the user logs in with username "standard_user" and password "secret_sauce"
 
   @smoke @positive @checkout
   Scenario: Complete end-to-end checkout with live price consistency and audit log
