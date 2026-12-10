@@ -10,12 +10,19 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class LoginSteps {
-    private WebDriver driver = DriverFactory.getDriver();
-    private LoginPage loginPage = new LoginPage(driver);
+    private WebDriver driver;
+    private LoginPage loginPage;
 
-    @Before(order = 1)
+    @Before(order = 20000)
     public void setUpSteps(){
+
         this.driver = DriverFactory.getDriver();
+        this.loginPage = new LoginPage(driver);
+    }
+
+    @Given("the user is on the login page")
+    public void theUserIsOnTheLoginPage() {
+        loginPage = new LoginPage(DriverFactory.getDriver());
     }
 
     @When("the user logs in with username {string} and password {string}")
