@@ -15,6 +15,9 @@
         <selenium.version>4.25.0</selenium.version>
         <cucumber.version>7.18.1</cucumber.version>
         <testng.version>7.10.2</testng.version>
+        <cucumber.filter.tags></cucumber.filter.tags>
+        <env>qa</env>
+        <headless>false</headless>
     </properties>
 
     <dependencies>
@@ -52,11 +55,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>3.5.2</version>
                 <configuration>
-                    <includes>
-                        <include>**/TestRunner.java</include>
-                    </includes>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+                        <env>${env}</env>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
